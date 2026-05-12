@@ -1,0 +1,349 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  /* BODY BACKGROUND IMAGE */
+  background:
+  linear-gradient(
+    rgba(0, 0, 0, 0.571),
+    rgba(0, 0, 0, 0.605)
+  ),
+
+  url("https://img.freepik.com/premium-photo/cobra-snake-cartoon_999327-9585.jpg");
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+
+  padding:20px;
+
+  overflow:hidden;
+}
+
+/* MAIN CARD */
+.game-container{
+
+  width:90%;
+  max-width:550px;
+
+  padding:25px;
+
+  border-radius:25px;
+
+  background:rgba(255, 255, 255, 0.005);
+
+  backdrop-filter:blur(12px);
+
+  border:1px solid rgba(255, 255, 255, 0);
+
+  box-shadow:
+    0 0 25px rgba(0, 240, 240, 0.242),
+    0 0 50px rgba(5, 237, 191, 0.174);
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  text-align:center;
+}
+
+/* TITLE */
+h1{
+
+  color:#ffffff;
+
+  font-size:48px;
+
+  margin-bottom:22px;
+
+  letter-spacing:2px;
+
+  text-shadow:
+    0 0 12px #292b2a,
+    0 0 25px rgba(34, 37, 37, 0.6);
+}
+
+/* SCORE BOARD */
+.score-board{
+
+  width:100%;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:20px;
+
+  color:#ffffff;
+
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* GAME BOARD */
+#gameBoard{
+
+  width:400px;
+  height:300px;
+
+  border:4px solid #00ffcc;
+
+  border-radius:18px;
+
+  /* GAME BOARD BACKGROUND */
+  background:
+  linear-gradient(
+    rgba(7, 17, 38, 0.436),
+    rgba(7, 17, 38, 0.493)
+  ),
+
+  url("https://wallpaperaccess.com/full/8552481.jpg");
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  display:grid;
+
+  grid-template-columns:repeat(25,1fr);
+  grid-template-rows:repeat(25,1fr);
+
+  overflow:hidden;
+
+  box-shadow:
+    0 0 20px #00ffcc,
+    0 0 45px rgba(0,255,204,0.5);
+}
+
+/* SNAKE */
+.snake{
+
+  background:
+  linear-gradient(
+    45deg,
+    #00ff99,
+    #00ccff
+  );
+
+  border-radius:4px;
+
+  border:1px solid #071126;
+}
+.food{
+
+  background-image:url("https://cdn-icons-png.flaticon.com/512/590/590685.png");
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  border-radius:50%;
+
+  animation:pulse 0.8s infinite alternate;
+}
+/* FOOD ANIMATION */
+@keyframes pulse{
+
+  from{
+    transform:scale(1.0);
+  }
+
+  to{
+    transform:scale(1.15);
+  }
+}
+
+/* GAME OVER */
+.game-over{
+
+  margin-top:20px;
+
+  color:#ff4d4d;
+
+  font-size:34px;
+  font-weight:bold;
+
+  text-shadow:0 0 10px red;
+
+  display:none;
+}
+
+/* BUTTON */
+.btn{
+
+  margin-top:20px;
+
+  padding:14px 35px;
+
+  border:none;
+  border-radius:14px;
+
+  background:#00ffcc;
+
+  color:#000;
+
+  font-size:22px;
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:0.3s;
+
+  box-shadow:
+    0 0 12px rgba(0,255,204,0.4);
+}
+
+.btn:hover{
+
+  transform:scale(1.06);
+
+  background:#00d9b0;
+
+  box-shadow:
+    0 0 18px rgba(0,255,204,0.8);
+}
+
+
+/* RESET BUTTON */
+.reset-btn{
+
+  background:#ff4d4d;
+
+  color:white;
+
+  margin-left:10px;
+}
+
+.reset-btn:hover{
+
+  background:#ff1f1f;
+}
+
+/* CONTROLS */
+.controls{
+
+  margin-top:18px;
+
+  color:#d1d5db;
+
+  font-size:16px;
+
+  text-align:center;
+
+  line-height:1.5;
+}
+
+/* TABLET */
+@media(max-width:768px){
+
+  .game-container{
+    max-width:95%;
+  }
+
+  h1{
+    font-size:38px;
+  }
+
+  #gameBoard{
+    width:340px;
+    height:260px;
+  }
+
+  .score-board{
+    font-size:18px;
+  }
+
+  .btn{
+    font-size:18px;
+    padding:12px 28px;
+  }
+}
+
+/* MOBILE */
+@media(max-width:480px){
+
+  body{
+    padding:10px;
+  }
+
+  .game-container{
+    padding:18px;
+    border-radius:18px;
+  }
+
+  h1{
+    font-size:30px;
+    margin-bottom:15px;
+  }
+
+  .score-board{
+    font-size:15px;
+    margin-bottom:15px;
+  }
+
+  #gameBoard{
+    width:280px;
+    height:220px;
+  }
+
+  .game-over{
+    font-size:26px;
+  }
+
+  .btn{
+    font-size:16px;
+    padding:10px 22px;
+  }
+
+  .controls{
+    font-size:14px;
+  }
+}
+
+
+/* HIGH SCORE POPUP */
+.popup{
+
+  position:fixed;
+
+  top:30px;
+  right:30px;
+
+  background:#00ffcc;
+
+  color:#000;
+
+  padding:15px 25px;
+
+  border-radius:12px;
+
+  font-size:18px;
+  font-weight:bold;
+
+  box-shadow:
+    0 0 15px rgba(0,255,204,0.8);
+
+  transform:translateX(400px);
+
+  transition:0.5s;
+
+  z-index:1000;
+}
+
+/* SHOW POPUP */
+.popup.show{
+
+  transform:translateX(0);
+}

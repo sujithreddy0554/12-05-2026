@@ -1,0 +1,166 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+    color:white;
+    background:#0f172a;
+}
+
+/* SECTIONS */
+
+.section{
+    min-height:100vh;
+    padding:120px 10%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+}
+
+/* BACKGROUNDS */
+
+.sec1{
+    background:linear-gradient(135deg,#111827,#2563eb);
+}
+
+.sec2{
+    background:linear-gradient(135deg,#111827,#7c3aed);
+}
+
+.sec3{
+    background:linear-gradient(135deg,#111827,#0891b2);
+}
+
+/* CONTENT */
+
+.content{
+    flex:1;
+}
+
+/* H1 STYLE + HOVER ANIMATION*/
+
+.content h1{
+    font-size:55px;
+    margin-bottom:20px;
+    position:relative;
+    display:inline-block;
+    cursor:pointer;
+    transition:0.5s ease;
+}
+
+/* H1 HOVER EFFECT */
+
+.content h1:hover{
+    color:#f4f4f4;
+    transform:scale(1.1) translateY(-10px);
+    letter-spacing:3px;
+    text-shadow:
+        0 0 10px #3e4041,
+        0 0 20px #3f4446,
+        0 0 40px #383b3d,
+        0 0 80px #505355;
+}
+
+/* UNDERLINE EFFECT */
+
+.content h1::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-10px;
+    width:0%;
+    height:4px;
+    background:#38bdf8;
+    border-radius:10px;
+    transition:0.5s;
+}
+
+/* UNDERLINE HOVER */
+
+.content h1:hover::after{
+    width:100%;
+}
+
+/* PARAGRAPH */
+
+.content p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+/* BUTTON */
+
+.btn{
+    padding:14px 35px;
+    background:#38bdf8;
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    transition:0.4s;
+    display:inline-block;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px #38bdf8;
+}
+
+/* IMAGE */
+
+.image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.image img{
+    width:450px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* HIDDEN EFFECT */
+
+.hidden{
+    opacity:0;
+    transform:translateY(80px);
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .section{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .content h1{
+        font-size:40px;
+    }
+
+    .image img{
+        width:100%;
+        max-width:350px;
+    }
+
+    nav{
+        padding:20px;
+    }
+
+    nav ul{
+        gap:15px;
+    }
+}
